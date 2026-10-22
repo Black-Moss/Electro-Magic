@@ -1,4 +1,4 @@
-package com.puffofficial.electromagictools.api.item.tool.electric;
+package com.puffofficial.electromagictools.api.content.item.tool.electric;
 
 import com.puffofficial.electromagictools.api.EMTValues;
 import net.minecraft.core.BlockPos;
@@ -6,6 +6,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.component.Tool;
@@ -16,8 +17,8 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 import org.jetbrains.annotations.NotNull;
 
 public class ElectricSawItem extends ElectricToolItem {
-    public ElectricSawItem(Tier tier) {
-        super(tier, BlockTags.MINEABLE_WITH_AXE);
+    public ElectricSawItem(Tier tier, Item.Properties properties) {
+        super(tier, BlockTags.MINEABLE_WITH_AXE, properties);
     }
 
     @Override

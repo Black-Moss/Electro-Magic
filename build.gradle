@@ -135,9 +135,10 @@ dependencies {
     // Thaumaturge
     implementation "curse.maven:lithostitched-936015:9170709"
     implementation "curse.maven:curios-309927:6529130"
-    implementation files("libs/thaumaturge-1.21.1-NeoForge-1.0.3.jar")
+    implementation files("libs/thaumaturge-1.21.1-NeoForge-${thaumaturge_version}.jar")
 
     runtimeOnly "curse.maven:mekanism-268560:7904058"
+    implementation "curse.maven:jade-324717:8591319"
 
     // Example mod dependency using a file as dependency
     // implementation files("libs/coolmod-${mc_version}-${coolmod_version}.jar")
@@ -162,6 +163,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_name               : mod_name,
             mod_license            : mod_license,
             mod_version            : mod_version,
+            thaumaturge_version    : thaumaturge_version,
     ]
     inputs.properties replaceProperties
     expand replaceProperties

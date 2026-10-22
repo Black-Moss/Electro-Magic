@@ -3,7 +3,10 @@
   "package": "com.puffofficial.electromagictools.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "InfusionEnchantmentsMixin"
+    "InfusionEnchantmentsMixin",
+    "BlockEntityResearchTableMixin",
+    "ResearchTableScreenMixin",
+    "ResearchNotesMixin"
   ],
   "client": [
 

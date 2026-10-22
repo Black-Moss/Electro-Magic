@@ -27,4 +27,13 @@ public class TooltipHelper {
         tooltips.add(index, Component.translatable("electromagictools.energy_per_operation",
                         FormattingHelper.formatEnergy(energy)));
     }
+
+    public static void energyPerSpecialOperationTick(List<Component> tooltips, int energy, int index) {
+        tooltips.add(index, Component.translatable("electromagictools.energy_per_tick_special_operation",
+                FormattingHelper.formatEnergy(energy)));
+    }
+    public static void energyPerSpecialOperation(List<Component> tooltips, int energy, int index) {
+        tooltips.add(index, Component.translatable("electromagictools.energy_special_operation",
+                FormattingHelper.formatEnergy(energy)));
+    }
 }

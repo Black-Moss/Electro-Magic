@@ -1,8 +1,12 @@
 package com.puffofficial.electromagictools.data.provider;
 
+import com.puffofficial.electromagictools.ElectroMagicTools;
+import com.puffofficial.electromagictools.common.registry.EMTBlocks;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.level.block.Block;
 
 import java.util.Set;
 
@@ -13,5 +17,13 @@ public class EMTBlockLootTableProvider extends BlockLootSubProvider {
     }
 
     @Override
-    protected void generate() {}
+    protected void generate() {
+        dropSelf(EMTBlocks.NODE_SIPHON.get());
+    }
+
+    @Override
+    protected Iterable<Block> getKnownBlocks() {
+        return ElectroMagicTools.BLOCKS.getEntries().stream().map(Holder::value)::iterator;
+    }
+
 }

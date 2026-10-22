@@ -22,6 +22,10 @@ public class FormattingHelper {
                 unit = "MFE";
                 unitDivision = 1000000;
             }
+            case 10, 11 -> {
+                unit = "GFE";
+                unitDivision = 1000000000;
+            }
         }
 
         DecimalFormat df = new DecimalFormat("#.##");

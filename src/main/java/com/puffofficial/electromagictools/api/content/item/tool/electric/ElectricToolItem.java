@@ -1,4 +1,4 @@
-package com.puffofficial.electromagictools.api.item.tool.electric;
+package com.puffofficial.electromagictools.api.content.item.tool.electric;
 
 import com.puffofficial.electromagictools.api.EMTTiers;
 import com.puffofficial.electromagictools.api.EMTValues;
@@ -16,8 +16,8 @@ import com.puffofficial.electromagictools.api.EMTValues.EnergyColors;
 import java.util.List;
 
 public class ElectricToolItem extends DiggerItem {
-    public ElectricToolItem(Tier tier, TagKey<Block> blocks) {
-        super(tier, blocks, new Item.Properties().attributes(
+    public ElectricToolItem(Tier tier, TagKey<Block> blocks, Item.Properties properties) {
+        super(tier, blocks, properties.attributes(
                 ElectricSawItem.createAttributes(
                         EMTTiers.ELECTRIC_TIER,
                         1,

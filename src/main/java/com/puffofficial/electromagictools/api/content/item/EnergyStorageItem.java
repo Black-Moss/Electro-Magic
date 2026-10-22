@@ -1,4 +1,4 @@
-package com.puffofficial.electromagictools.api.item;
+package com.puffofficial.electromagictools.api.content.item;
 
 import com.puffofficial.electromagictools.api.helpers.ColorHelper;
 import com.puffofficial.electromagictools.api.helpers.TooltipHelper;
