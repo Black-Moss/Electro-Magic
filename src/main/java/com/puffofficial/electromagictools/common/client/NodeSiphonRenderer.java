@@ -15,7 +15,9 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 
 import javax.annotation.Nullable;
+import javax.annotation.ParametersAreNonnullByDefault;
 
+@SuppressWarnings("unused")
 public class NodeSiphonRenderer implements BlockEntityRenderer<NodeSiphonBlockEntity> {
     public NodeSiphonRenderer(BlockEntityRendererProvider.Context context) {}
 
@@ -25,6 +27,7 @@ public class NodeSiphonRenderer implements BlockEntityRenderer<NodeSiphonBlockEn
     private static final RenderType BASE = RenderType.entityCutout(TEXTURE);
     private static final RenderType OVERLAY = RenderType.entityTranslucent(OVERLAY_TEXTURE);
 
+    @ParametersAreNonnullByDefault
     @Override
     public void render(NodeSiphonBlockEntity nodeSiphonBlockEntity, float v, PoseStack poseStack, MultiBufferSource multiBufferSource, int light, int overlay) {
         poseStack.pushPose();
@@ -67,6 +70,7 @@ public class NodeSiphonRenderer implements BlockEntityRenderer<NodeSiphonBlockEn
         return null;
     }
 
+    @ParametersAreNonnullByDefault
     @Override
     public boolean shouldRenderOffScreen(NodeSiphonBlockEntity blockEntity) {
         return true;

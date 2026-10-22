@@ -7,6 +7,7 @@ import snownee.jade.api.IWailaCommonRegistration;
 import snownee.jade.api.IWailaPlugin;
 import snownee.jade.api.WailaPlugin;
 
+@SuppressWarnings("unused")
 @WailaPlugin
 public class EMTJadePlugin implements IWailaPlugin {
     @Override

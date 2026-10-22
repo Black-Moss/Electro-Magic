@@ -3,7 +3,6 @@ package com.puffofficial.electromagictools.mixin;
 import com.leclowndu93150.thaumaturge.content.research.table.BlockEntityResearchTable;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.puffofficial.electromagictools.ElectroMagicTools;
 import com.puffofficial.electromagictools.api.EMTValues;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.Capabilities;

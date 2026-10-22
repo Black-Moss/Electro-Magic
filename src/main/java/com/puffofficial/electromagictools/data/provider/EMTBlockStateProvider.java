@@ -4,10 +4,10 @@ import com.puffofficial.electromagictools.ElectroMagicTools;
 import com.puffofficial.electromagictools.common.registry.EMTBlocks;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
-import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
+@SuppressWarnings("unused")
 public class EMTBlockStateProvider extends BlockStateProvider {
 
     public EMTBlockStateProvider(PackOutput output, ExistingFileHelper exFileHelper) {

@@ -8,11 +8,14 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 public class NodeSiphonItemRenderer extends BlockEntityWithoutLevelRenderer {
     public NodeSiphonItemRenderer() {
         super(Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels());
     }
 
+    @ParametersAreNonnullByDefault
     @Override
     public void renderByItem(
             ItemStack stack,

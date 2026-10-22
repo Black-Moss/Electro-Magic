@@ -2,7 +2,6 @@ package com.puffofficial.electromagictools.data;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.research.IResearchCategory;
-import com.leclowndu93150.thaumaturge.data.tag.TTItemTagsProvider;
 import com.leclowndu93150.thaumaturge.data.worldgen.aspect.AspectBootstrap;
 import com.puffofficial.electromagictools.ElectroMagicTools;
 import com.puffofficial.electromagictools.data.provider.*;
@@ -21,6 +20,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
+@SuppressWarnings("unused")
 @EventBusSubscriber(modid = ElectroMagicTools.MODID)
 public class EMTDataGen {
     private EMTDataGen() {}

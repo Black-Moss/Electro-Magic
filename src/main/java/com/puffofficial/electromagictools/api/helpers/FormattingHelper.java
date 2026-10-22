@@ -1,6 +1,5 @@
 package com.puffofficial.electromagictools.api.helpers;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 
 import java.awt.*;

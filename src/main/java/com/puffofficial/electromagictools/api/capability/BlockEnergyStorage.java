@@ -2,6 +2,7 @@ package com.puffofficial.electromagictools.api.capability;
 
 import net.neoforged.neoforge.energy.EnergyStorage;
 
+@SuppressWarnings("unused")
 public class BlockEnergyStorage extends EnergyStorage {
     public BlockEnergyStorage(int capacity, int maxReceive, int maxExtract) {
         super(capacity, maxReceive, maxExtract);

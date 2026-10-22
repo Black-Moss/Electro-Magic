@@ -12,9 +12,6 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 
 public class ElementalElectricDrillItem extends ElectricDrillItem {
-    private static final int USE_DURATION_TICKS = 72000;
-    private static final double MAGNET_RANGE = 10.0;
-
     public ElementalElectricDrillItem(Tier tier, Properties properties) {
         super(tier, properties);
     }

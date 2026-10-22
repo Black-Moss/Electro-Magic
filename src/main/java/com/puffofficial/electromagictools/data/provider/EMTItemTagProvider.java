@@ -9,6 +9,7 @@ import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
+import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.concurrent.CompletableFuture;
 
 public class EMTItemTagProvider extends ItemTagsProvider {
@@ -16,6 +17,7 @@ public class EMTItemTagProvider extends ItemTagsProvider {
         super(output, lookupProvider, blockTags, ElectroMagicTools.MODID, existingFileHelper);
     }
 
+    @ParametersAreNonnullByDefault
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         tag(TTItemTags.SCRIBING_TOOLS).add(EMTItems.ELECTRIC_SCRIBING_TOOLS.get());

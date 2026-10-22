@@ -4,6 +4,7 @@ import net.minecraft.client.color.item.ItemColor;
 
 import java.awt.*;
 
+@SuppressWarnings("unused")
 public class ColorHelper {
     public static int lerpColor(int color1, int color2, float t) {
         t = Math.max(0.0f, Math.min(1.0f, t));
@@ -21,14 +22,6 @@ public class ColorHelper {
         int b = Math.round(b1 + (b2 - b1) * t);
 
         return (r << 16) | (g << 8) | b;
-    }
-
-    public static Color getRGBFromHex(int hex) {
-        int r = (hex >> 16) & 0xFF;
-        int g = (hex >> 8) & 0xFF;
-        int b = hex & 0xFF;
-
-        return new Color(r,g,b);
     }
 
     public static ItemColor itemTintFromHex(int hex, int tint) {

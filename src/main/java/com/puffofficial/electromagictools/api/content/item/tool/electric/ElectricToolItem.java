@@ -74,6 +74,6 @@ public class ElectricToolItem extends DiggerItem {
         } else {
             TooltipHelper.energyTooltip(stack, tooltipComponents, EnergyColors.DISCHARGED, 1);
         }
-        TooltipHelper.energyConsumptionPerOperationTooltip(tooltipComponents, (int) (EMTValues.ENERGY_PER_BLOCK), 2);
+        TooltipHelper.energyConsumptionPerOperationTooltip(tooltipComponents, EMTValues.ENERGY_PER_BLOCK, 2);
     }
 }

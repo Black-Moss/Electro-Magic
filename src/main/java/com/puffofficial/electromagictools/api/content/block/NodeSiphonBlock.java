@@ -6,7 +6,6 @@ import com.mojang.serialization.MapCodec;
 import com.puffofficial.electromagictools.api.content.block.entity.NodeSiphonBlockEntity;
 import com.puffofficial.electromagictools.common.registry.EMTBlockEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -47,6 +46,7 @@ public class NodeSiphonBlock extends BaseEntityBlock {
         return SHAPE;
     }
 
+    @ParametersAreNonnullByDefault
     @NonNull
     @Override
     protected RenderShape getRenderShape(BlockState state) {

@@ -1,12 +1,8 @@
 package com.puffofficial.electromagictools;
 
-import com.mojang.blaze3d.vertex.PoseStack;
 import com.puffofficial.electromagictools.common.client.NodeSiphonItemRenderer;
 import com.puffofficial.electromagictools.common.registry.EMTBlocks;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
-import net.minecraft.world.entity.HumanoidArm;
-import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;

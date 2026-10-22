@@ -9,6 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import com.leclowndu93150.thaumaturge.content.equipment.InfusionEnchantmentHelper;
 
+@SuppressWarnings("unused")
 public class EMTCreativeTab {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> DEFAULT_TAB = ElectroMagicTools.CREATIVE_MODE_TABS.register("electromagic_tools", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.electromagictools"))

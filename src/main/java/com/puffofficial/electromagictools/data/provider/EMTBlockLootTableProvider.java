@@ -8,6 +8,7 @@ import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
 
+import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.Set;
 
 @SuppressWarnings("unused")
@@ -21,6 +22,7 @@ public class EMTBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(EMTBlocks.NODE_SIPHON.get());
     }
 
+    @ParametersAreNonnullByDefault
     @Override
     protected Iterable<Block> getKnownBlocks() {
         return ElectroMagicTools.BLOCKS.getEntries().stream().map(Holder::value)::iterator;
