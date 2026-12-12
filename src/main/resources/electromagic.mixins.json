@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "com.puffofficial.electromagic.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "InfusionEnchantmentsMixin",
+    "BlockEntityResearchTableMixin",
+    "ResearchTableScreenMixin",
+    "ResearchNotesMixin"
+  ],
+  "client": [
+
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
