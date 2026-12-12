@@ -1,0 +1,18 @@
+{
+  "background": "electromagic:textures/research/electromagic_background.png",
+  "formula": [
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:machina"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:instrumentum"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:potentia"
+    }
+  ],
+  "icon": "electromagic:textures/research/cat_electromagic.png"
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "electromagic:item/tool/drill/electric",
+    "layer1": "electromagic:item/tool/drill/head_default"
+  }
+}

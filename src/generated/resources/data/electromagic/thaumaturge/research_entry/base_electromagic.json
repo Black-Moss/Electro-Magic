@@ -1,0 +1,39 @@
+{
+  "category": "electromagic:electromagic",
+  "column": 0,
+  "complexity": 2,
+  "icons": [
+    "thaumaturge:elemental_pickaxe"
+  ],
+  "name": "research.electromagic.base_electromagic.title",
+  "note_aspects": [
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:machina"
+    },
+    {
+      "amount": 10,
+      "aspect": "thaumaturge:potentia"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:sensus"
+    }
+  ],
+  "parents": [
+    "thaumaturge:elemental_tools"
+  ],
+  "row": 0,
+  "stages": [
+    {
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "amount": 1,
+          "category": "thaumaturge:infusion"
+        }
+      ],
+      "text": "research.electromagic.base_electromagic.stage_0"
+    }
+  ]
+}

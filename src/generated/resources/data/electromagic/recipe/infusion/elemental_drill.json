@@ -1,0 +1,49 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "amount": 120,
+      "aspect": "thaumaturge:instrumentum"
+    },
+    {
+      "amount": 50,
+      "aspect": "thaumaturge:ignis"
+    },
+    {
+      "amount": 100,
+      "aspect": "thaumaturge:potentia"
+    }
+  ],
+  "catalyst": "electromagic:electric_drill",
+  "components": [
+    "thaumaturge:elemental_pickaxe",
+    {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:ignis"
+        }
+      },
+      "items": "thaumaturge:essentia_crystal"
+    },
+    {
+      "neoforge:ingredient_type": "neoforge:components",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:ignis"
+        }
+      },
+      "items": "thaumaturge:essentia_crystal"
+    }
+  ],
+  "instability": 2,
+  "result": {
+    "components": {
+      "thaumaturge:infusion_enchantments": {
+        "refining": 1,
+        "sounding": 2
+      }
+    },
+    "id": "electromagic:elemental_drill"
+  }
+}

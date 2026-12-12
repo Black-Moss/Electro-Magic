@@ -1,15 +1,14 @@
 package com.puffofficial.electromagic.registry;
 
 import com.puffofficial.electromagic.ElectroMagic;
-import com.puffofficial.electromagic.api.capability.ItemEnergyStorage;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.transfer.energy.ItemAccessEnergyHandler;
 
-@SuppressWarnings("unused")
 @EventBusSubscriber(modid = ElectroMagic.MODID)
 public class EMCapabilities {
     @SubscribeEvent
@@ -23,22 +22,16 @@ public class EMCapabilities {
         registerEnergyStorageItem(event, 25000, EMItems.ELECTRIC_SCRIBING_TOOLS.get());
 
         event.registerBlockEntity(
-                Capabilities.EnergyStorage.BLOCK,
+                Capabilities.Energy.BLOCK,
                 EMBlockEntities.NODE_SIPHON.get(),
-                (entity, side) -> {
-                    if (side == Direction.UP) {
-                        return entity.getEnergyStorage();
-                    }
-                    return null;
-                }
+                (entity, side) -> side == Direction.UP ? entity.getEnergyStorage() : null
         );
     }
 
-
-    private static void registerEnergyStorageItem (RegisterCapabilitiesEvent event, int capacity, Item... item) {
+    private static void registerEnergyStorageItem(RegisterCapabilitiesEvent event, int capacity, Item... item) {
         event.registerItem(
-                Capabilities.EnergyStorage.ITEM,
-                (stack, context) -> new ItemEnergyStorage(stack, capacity),
+                Capabilities.Energy.ITEM,
+                (stack, context) -> new ItemAccessEnergyHandler(context, EMDataComponents.ENERGY.get(), capacity),
                 item
         );
     }

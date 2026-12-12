@@ -1,58 +1,34 @@
 package com.puffofficial.electromagic.compat.jade;
 
 import com.puffofficial.electromagic.ElectroMagic;
-import com.puffofficial.electromagic.api.EMTValues;
-import com.puffofficial.electromagic.api.content.block.entity.NodeSiphonBlockEntity;
-import com.puffofficial.electromagic.api.helpers.FormattingHelper;
-import net.minecraft.nbt.CompoundTag;
+import com.puffofficial.electromagic.client.helper.FormattingHelper;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
+import org.jspecify.annotations.NonNull;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
-import snownee.jade.api.IServerDataProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.config.IPluginConfig;
-import snownee.jade.api.ui.BoxStyle;
-import snownee.jade.api.ui.IElement;
-import snownee.jade.api.ui.IElementHelper;
 
-public enum NodeSiphonComponentProvider implements IBlockComponentProvider, IServerDataProvider<BlockAccessor> {
+public enum NodeSiphonComponentProvider implements IBlockComponentProvider {
     INSTANCE;
 
     @Override
-    public void appendTooltip(ITooltip iTooltip, BlockAccessor blockAccessor, IPluginConfig iPluginConfig) {
-        int currentEnergy = blockAccessor.getServerData().getInt("energyStored");
-        int maxEnergy = blockAccessor.getServerData().getInt("maxEnergyStored");
+    public void appendTooltip(ITooltip iTooltip, BlockAccessor blockAccessor, @NonNull IPluginConfig iPluginConfig) {
+        int currentEnergy = blockAccessor.getServerData().getInt("energyStored").orElse(0);
+        int maxEnergy = blockAccessor.getServerData().getInt("maxEnergyStored").orElse(0);
+        int processedEnergy = blockAccessor.getServerData().getInt("processedEnergy").orElse(0);
 
-        iTooltip.add(Component.translatable("electromagic.jade.energy_for_processing",
-                        FormattingHelper.formatEnergy(blockAccessor.getServerData().getInt("processedEnergy"))
-        ));
-
-        IElementHelper helper = IElementHelper.get();
-
-        // 2. Create text to display over/next to the bar
-        Component text = Component.literal(FormattingHelper.formatEnergy(currentEnergy).getString() + " / " + FormattingHelper.formatEnergy(maxEnergy).getString());
-
-        // 3. Create the progress bar element
-        // Arguments: progress ratio (0.0f - 1.0f), text component, options, progress bar style/color
-        float ratio = (float) currentEnergy / maxEnergy;
-        IElement progressBar = helper.progress(ratio, text, helper.progressStyle().textColor(0xffffff).color(EMTValues.EnergyColors.CHARGED_SECONDARY, EMTValues.EnergyColors.CHARGED), BoxStyle.getNestedBox(), true);
-
-        // 4. Append it to the tooltip
-        iTooltip.add(progressBar);
+        iTooltip.add(Component.translatable("config.jade.plugin_electromagic.node_siphon.current_output",
+                FormattingHelper.formatEnergy(currentEnergy)));
+        iTooltip.add(Component.translatable("config.jade.plugin_electromagic.node_siphon.energy_for_processing",
+                FormattingHelper.formatEnergy(processedEnergy)));
+        iTooltip.add(Component.literal(
+                FormattingHelper.formatEnergy(currentEnergy).getString() + " / " + FormattingHelper.formatEnergy(maxEnergy).getString()));
     }
 
     @Override
-    public ResourceLocation getUid() {
+    public @NonNull Identifier getUid() {
         return ElectroMagic.id("node_siphon");
-    }
-
-    @Override
-    public void appendServerData(CompoundTag compoundTag, BlockAccessor blockAccessor) {
-        NodeSiphonBlockEntity nodeSiphonBlockEntity = (NodeSiphonBlockEntity) blockAccessor.getBlockEntity();
-        compoundTag.putInt("processedEnergy", nodeSiphonBlockEntity.getProcessedEnergy());
-        compoundTag.putInt("energyStored", nodeSiphonBlockEntity.getEnergyStorage().getEnergyStored());
-        compoundTag.putInt("maxEnergyStored", nodeSiphonBlockEntity.getEnergyStorage().getMaxEnergyStored());
-
     }
 }

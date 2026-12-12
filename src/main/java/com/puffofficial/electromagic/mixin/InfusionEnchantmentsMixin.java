@@ -3,18 +3,15 @@ package com.puffofficial.electromagic.mixin;
 import com.leclowndu93150.thaumaturge.content.equipment.*;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.puffofficial.electromagic.api.EMTValues;
+import com.puffofficial.electromagic.registry.EMValues;
+import com.puffofficial.electromagic.api.EMEnergy;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-import java.util.Objects;
-
-@SuppressWarnings("unused")
 @Mixin(InfusionEnchantmentEvents.class)
 public class InfusionEnchantmentsMixin {
     @WrapOperation(
@@ -23,16 +20,15 @@ public class InfusionEnchantmentsMixin {
     private static void electromagic$onBreakBlock(
             ItemStack stack,
             int amount,
-            LivingEntity entity,
+            LivingEntity owner,
             EquipmentSlot slot,
             Operation<Void> original) {
-        if (stack.getCapability(Capabilities.EnergyStorage.ITEM) != null
-                && Objects.requireNonNull(stack.getCapability(Capabilities.EnergyStorage.ITEM)).getEnergyStored() >= EMTValues.ENERGY_PER_BLOCK) {
-            IEnergyStorage capabilityStack = stack.getCapability(Capabilities.EnergyStorage.ITEM);
-
-            assert capabilityStack != null;
-            capabilityStack.extractEnergy(EMTValues.ENERGY_PER_BLOCK, false);
-        } else original.call(stack, amount, entity, slot);
+        EnergyHandler capabilityStack = EMEnergy.item(stack);
+        if (capabilityStack != null && capabilityStack.getAmountAsInt() >= EMValues.ENERGY_PER_BLOCK) {
+            EMEnergy.extract(capabilityStack, EMValues.ENERGY_PER_BLOCK);
+        } else {
+            original.call(stack, amount, owner, slot);
+        }
     }
 
     @WrapOperation(
@@ -41,15 +37,14 @@ public class InfusionEnchantmentsMixin {
     private static void electromagic$onRightClickBlock(
             ItemStack stack,
             int amount,
-            LivingEntity entity,
+            LivingEntity owner,
             EquipmentSlot slot,
             Operation<Void> original) {
-        if (stack.getCapability(Capabilities.EnergyStorage.ITEM) != null
-                && Objects.requireNonNull(stack.getCapability(Capabilities.EnergyStorage.ITEM)).getEnergyStored() >= EMTValues.ENERGY_PER_SOUND) {
-            IEnergyStorage capabilityStack = stack.getCapability(Capabilities.EnergyStorage.ITEM);
-
-            assert capabilityStack != null;
-            capabilityStack.extractEnergy(EMTValues.ENERGY_PER_SOUND, false);
-        } else original.call(stack, amount, entity, slot);
+        EnergyHandler capabilityStack = EMEnergy.item(stack);
+        if (capabilityStack != null && capabilityStack.getAmountAsInt() >= EMValues.ENERGY_PER_SOUND) {
+            EMEnergy.extract(capabilityStack, EMValues.ENERGY_PER_SOUND);
+        } else {
+            original.call(stack, amount, owner, slot);
+        }
     }
 }

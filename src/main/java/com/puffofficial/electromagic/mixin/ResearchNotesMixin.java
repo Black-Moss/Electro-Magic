@@ -2,12 +2,12 @@ package com.puffofficial.electromagic.mixin;
 
 import com.leclowndu93150.thaumaturge.content.research.note.ResearchNotes;
 import com.leclowndu93150.thaumaturge.registry.TTItemTags;
-import com.puffofficial.electromagic.api.EMTValues;
+import com.puffofficial.electromagic.registry.EMValues;
+import com.puffofficial.electromagic.api.EMEnergy;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -23,15 +23,15 @@ public class ResearchNotesMixin {
         Inventory inv = player.getInventory();
         for (int i = 0; i < inv.getContainerSize(); i++) {
             ItemStack stack = inv.getItem(i);
-            if (stack.is(TTItemTags.SCRIBING_TOOLS) && stack.getCapability(Capabilities.EnergyStorage.ITEM) != null) {
-                IEnergyStorage capabilityStack = stack.getCapability(Capabilities.EnergyStorage.ITEM);
-                assert capabilityStack != null;
-                if (capabilityStack.getEnergyStored() >= EMTValues.ENERGY_PER_SCRIBING) {
+            if (stack.is(TTItemTags.SCRIBING_TOOLS)) {
+                EnergyHandler capabilityStack = EMEnergy.item(stack);
+                if (capabilityStack != null && capabilityStack.getAmountAsInt() >= EMValues.ENERGY_PER_SCRIBING) {
                     if (!simulate) {
-                        capabilityStack.extractEnergy(EMTValues.ENERGY_PER_SCRIBING, false);
+                        EMEnergy.extract(capabilityStack, EMValues.ENERGY_PER_SCRIBING);
                     }
                     cir.setReturnValue(true);
-                } else cir.setReturnValue(false);
+                    return;
+                }
             }
         }
     }

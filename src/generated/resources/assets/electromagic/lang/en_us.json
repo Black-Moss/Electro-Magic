@@ -1,0 +1,21 @@
+{
+  "block.electromagic.node_siphon": "Node Siphon",
+  "config.jade.plugin_electromagic.node_siphon": "Node Siphon",
+  "config.jade.plugin_electromagic.node_siphon.current_output": "Current Output: %s",
+  "config.jade.plugin_electromagic.node_siphon.energy_for_processing": "Energy For Processing: %s",
+  "item.electromagic.electric_drill": "Electric Drill",
+  "item.electromagic.electric_saw": "Electric Saw",
+  "item.electromagic.electric_scribing_tools": "Electric Scribing Tools",
+  "item.electromagic.elemental_drill": "Electric Drill of the Core",
+  "item.electromagic.elemental_saw": "Electric Saw of the Stream",
+  "item.electromagic.placeholder_battery": "Placeholder Battery",
+  "item_group.electromagic.electromagic": "Electro Magic",
+  "research.electromagic.base_electromagic.stage_0": "I for sure can say that vis and regular energy are different things, but what if I try to unify them in to one? <BR>What if it unlocks new methods of energy production? Replacing Vis with energy and vice-versa?",
+  "research.electromagic.base_electromagic.stage_1": "Whilst being completely different things, vis and energy have the same nature, they're different only in a method how you use them. <BR>I should try converting vis in to energy.",
+  "research.electromagic.base_electromagic.title": "Vis and Energy",
+  "research_category.electromagic.electromagic": "Electro Magic",
+  "tooltip.electromagic.energy_per_operation": "§7Energy Per Operation: %s",
+  "tooltip.electromagic.energy_per_tick_special_operation": "§7Energy Per Special Operation Tick: %s",
+  "tooltip.electromagic.energy_special_operation": "§7Energy Per Special Operation: %s",
+  "tooltip.electromagic.energy_stored": "§7Energy Stored: %s/%s"
+}

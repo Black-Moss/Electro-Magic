@@ -15,7 +15,6 @@ group = mod_group_id
 sourceSets.main.resources {
     srcDir('src/generated/resources')
 
-    exclude("**/*.bbmodel")
     exclude("src/generated/**/.cache")
 }
 
@@ -45,36 +44,31 @@ base {
     archivesName = mod_id
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 neoForge {
     version = project.neo_version
 
-    parchment {
-        mappingsVersion = project.parchment_mappings_version
-        minecraftVersion = project.parchment_minecraft_version
-    }
-
     runs {
         client {
             client()
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
         }
 
         server {
             server()
             programArgument '--nogui'
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
         }
 
         gameTestServer {
             type = "gameTestServer"
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
         }
 
         data {
-            data()
-            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+            clientData()
+            programArguments.addAll '--mod', mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
         }
 
         configureEach {
@@ -100,7 +94,7 @@ dependencies {
     implementation "curse.maven:lazy-cat-1806291:${lazycat_id}"
 
     // Lithostitched
-    implementation "maven.modrinth:lithostitched:${lithostitched_version}-neoforge-21.1"
+    implementation "maven.modrinth:lithostitched:${lithostitched_version}-neoforge-26.1"
 
     // Thaumaturge
     implementation "curse.maven:thaumaturge-1628024:${thaumaturge_id}"
@@ -112,14 +106,18 @@ dependencies {
     runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 
     // Curios
-    compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
-    runtimeOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+    compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}+26.1.2:api"
+    runtimeOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}+26.1.2"
 
     // Thaumaturge Tweaks
     runtimeOnly "curse.maven:thaumaturge-tweaks-1736643:${thaumaturge_tweaks_id}"
 
     // Jade
     implementation "maven.modrinth:jade:${jade_version}+neoforge"
+
+    // Mekanism
+    runtimeOnly "curse.maven:mekanism-version-locked-1713956:${mekanism_id}"
+
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
@@ -127,18 +125,16 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             minecraft_version         : minecraft_version,
             minecraft_version_range   : minecraft_version_range,
             neo_version               : neo_version,
-            loader_version_range      : loader_version_range,
             mod_id                    : mod_id,
             mod_name                  : mod_name,
             mod_license               : mod_license,
             mod_version               : mod_version,
             mod_authors               : mod_authors,
             mod_description           : mod_description,
+            lazycat_version           : lazycat_version,
             thaumaturge_version       : thaumaturge_version,
             thaumaturge_meme_version  : thaumaturge_meme_version,
-            thaumaturge_tweaks_version: thaumaturge_tweaks_version,
-            lazycat_version           : lazycat_version,
-            jei_version               : jei_version
+            jade_version              : jade_version
     ]
     inputs.properties replaceProperties
     expand replaceProperties

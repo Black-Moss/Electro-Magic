@@ -1,25 +1,24 @@
 package com.puffofficial.electromagic.api.capability;
 
-import net.neoforged.neoforge.energy.EnergyStorage;
+import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
 
-@SuppressWarnings("unused")
-public class BlockEnergyStorage extends EnergyStorage {
+public class BlockEnergyStorage extends SimpleEnergyHandler {
     public BlockEnergyStorage(int capacity, int maxReceive, int maxExtract) {
-        super(capacity, maxReceive, maxExtract);
+        super(capacity, maxReceive, maxExtract, 0);
     }
 
     public int forceReceive(int amount, boolean simulate) {
-        int energyReceived = Math.min(this.capacity - this.energy, amount);
+        int energyReceived = Math.clamp(amount, 0, getCapacityAsInt() - getAmountAsInt());
         if (!simulate) {
-            this.energy += energyReceived;
+            set(getAmountAsInt() + energyReceived);
         }
         return energyReceived;
     }
 
     public int forceExtract(int amount, boolean simulate) {
-        int energyExtracted = Math.min(this.energy, amount);
+        int energyExtracted = Math.clamp(amount, 0, getAmountAsInt());
         if (!simulate) {
-            this.energy -= energyExtracted;
+            set(getAmountAsInt() - energyExtracted);
         }
         return energyExtracted;
     }

@@ -1,9 +1,9 @@
 package com.puffofficial.electromagic.mixin;
 
 import com.leclowndu93150.thaumaturge.client.screen.research.ResearchTableScreen;
-import com.puffofficial.electromagic.api.EMTValues;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.energy.IEnergyStorage;
+import com.puffofficial.electromagic.registry.EMValues;
+import com.puffofficial.electromagic.api.EMEnergy;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -15,9 +15,9 @@ public class ResearchTableScreenMixin {
     private void electromagic$hasInkReady(CallbackInfoReturnable<Boolean> cir) {
         ResearchTableScreen menu = (ResearchTableScreen) (Object) this;
         var tools = menu.getMenu().slots.getFirst().getItem();
-        IEnergyStorage energy = tools.getCapability(Capabilities.EnergyStorage.ITEM);
+        EnergyHandler energy = EMEnergy.item(tools);
         if (energy != null) {
-            cir.setReturnValue(energy.getEnergyStored() >= EMTValues.ENERGY_PER_SCRIBING);
+            cir.setReturnValue(energy.getAmountAsInt() >= EMValues.ENERGY_PER_SCRIBING);
         }
     }
 }

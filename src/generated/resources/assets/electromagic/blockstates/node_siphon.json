@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "electromagic:block/node_siphon"
+    }
+  }
+}
