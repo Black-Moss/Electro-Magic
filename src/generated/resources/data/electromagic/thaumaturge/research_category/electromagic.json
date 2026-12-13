@@ -14,5 +14,6 @@
       "aspect": "thaumaturge:potentia"
     }
   ],
-  "icon": "electromagic:textures/research/cat_electromagic.png"
+  "icon": "electromagic:textures/research/cat_electromagic.png",
+  "overlay_background": "electromagic:textures/research/electromagic_overlay.png"
 }

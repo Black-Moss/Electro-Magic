@@ -14,27 +14,30 @@ public final class ModModelProvider extends LazyCatModelProvider {
     @Override
     protected void addModels() {
         blockCustom(EMBlocks.NODE_SIPHON.get());
-        itemFlat(EMItems.PLACEHOLDER_BATTERY.get());
+//        itemFlat(EMItems.PLACEHOLDER_BATTERY.get());
         plainModel(EMItems.ELECTRIC_SCRIBING_TOOLS.get(), ElectroMagic.id("item/placeholder_item"));
-        itemTwoLayered(
-                EMItems.ELECTRIC_DRILL.get(),
-                ElectroMagic.id("item/tool/drill/electric"),
-                ElectroMagic.id("item/tool/drill/head_default")
-        );
-        itemTwoLayered(
-                EMItems.ELECTRIC_SAW.get(),
-                ElectroMagic.id("item/tool/saw/electric"),
-                ElectroMagic.id("item/tool/saw/head_default")
-        );
-        itemTwoLayered(
-                EMItems.ELEMENTAL_DRILL.get(),
-                ElectroMagic.id("item/tool/drill/magical"),
-                ElectroMagic.id("item/tool/drill/head_elemental")
-        );
-        itemTwoLayered(
-                EMItems.ELEMENTAL_SAW.get(),
-                ElectroMagic.id("item/tool/saw/magical"),
-                ElectroMagic.id("item/tool/saw/head_elemental")
-        );
+//        itemTwoLayered(
+//                EMItems.ELECTRIC_DRILL.get(),
+//                ElectroMagic.id("item/tool/drill/electric"),
+//                ElectroMagic.id("item/tool/drill/head_default")
+//        );
+//        itemTwoLayered(
+//                EMItems.ELECTRIC_SAW.get(),
+//                ElectroMagic.id("item/tool/saw/electric"),
+//                ElectroMagic.id("item/tool/saw/head_default")
+//        );
+//        itemTwoLayered(
+//                EMItems.ELEMENTAL_DRILL.get(),
+//                ElectroMagic.id("item/tool/drill/magical"),
+//                ElectroMagic.id("item/tool/drill/head_elemental")
+//        );
+//        itemTwoLayered(
+//                EMItems.ELEMENTAL_SAW.get(),
+//                ElectroMagic.id("item/tool/saw/magical"),
+//                ElectroMagic.id("item/tool/saw/head_elemental")
+//        );
+        plainModel(EMItems.COARSE_CONDENSATION_CORE.get(), ElectroMagic.id("item/placeholder_item"));
+        plainModel(EMItems.FINE_CONDENSATION_CORE.get(), ElectroMagic.id("item/placeholder_item"));
+        plainModel(EMItems.DEEP_CONDENSATION_CORE.get(), ElectroMagic.id("item/placeholder_item"));
     }
 }

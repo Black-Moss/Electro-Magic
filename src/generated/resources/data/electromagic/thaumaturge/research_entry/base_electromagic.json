@@ -2,9 +2,6 @@
   "category": "electromagic:electromagic",
   "column": 0,
   "complexity": 2,
-  "icons": [
-    "thaumaturge:elemental_pickaxe"
-  ],
   "name": "research.electromagic.base_electromagic.title",
   "note_aspects": [
     {

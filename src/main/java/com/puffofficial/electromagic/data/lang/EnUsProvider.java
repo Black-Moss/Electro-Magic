@@ -20,12 +20,15 @@ public final class EnUsProvider extends LazyCatLanguageProvider {
 
         addCreativeModeTab(EMCreativeTab.ELECTRO_MAGIC.get(), "Electro Magic");
 
-        addItem(EMItems.PLACEHOLDER_BATTERY, "Placeholder Battery");
+//        addItem(EMItems.PLACEHOLDER_BATTERY, "Placeholder Battery");
         addItem(EMItems.ELECTRIC_SCRIBING_TOOLS, "Electric Scribing Tools");
-        addItem(EMItems.ELECTRIC_DRILL, "Electric Drill");
-        addItem(EMItems.ELECTRIC_SAW, "Electric Saw");
-        addItem(EMItems.ELEMENTAL_DRILL, "Electric Drill of the Core");
-        addItem(EMItems.ELEMENTAL_SAW, "Electric Saw of the Stream");
+//        addItem(EMItems.ELECTRIC_DRILL, "Electric Drill");
+//        addItem(EMItems.ELECTRIC_SAW, "Electric Saw");
+//        addItem(EMItems.ELEMENTAL_DRILL, "Electric Drill of the Core");
+//        addItem(EMItems.ELEMENTAL_SAW, "Electric Saw of the Stream");
+        addItem(EMItems.COARSE_CONDENSATION_CORE, "Coarse Condensation Core");
+        addItem(EMItems.FINE_CONDENSATION_CORE, "Fine Condensation Core");
+        addItem(EMItems.DEEP_CONDENSATION_CORE, "Deep Condensation Core");
 
         addBlock(EMBlocks.NODE_SIPHON, "Node Siphon");
     }
@@ -35,6 +38,10 @@ public final class EnUsProvider extends LazyCatLanguageProvider {
         addTooltip("energy_per_operation", "§7Energy Per Operation: %s");
         addTooltip("energy_per_tick_special_operation", "§7Energy Per Special Operation Tick: %s");
         addTooltip("energy_special_operation", "§7Energy Per Special Operation: %s");
+        addTooltip("core_template", "§7Template Left: %s/%s");
+        addTooltip("core_flux", "§7Stored Flux: %s/%s");
+        addTooltip("core_flux_per_vis", "§7Flux per 1 vis: %s");
+        addTooltip("core_spent", "§cTemplate exhausted, this core is spent");
     }
 
     private void research() {

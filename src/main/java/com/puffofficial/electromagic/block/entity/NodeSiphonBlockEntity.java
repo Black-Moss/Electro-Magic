@@ -27,7 +27,7 @@ import java.util.List;
 import java.util.Random;
 
 public class NodeSiphonBlockEntity extends BlockEntity {
-    private static final int CAPACITY = 500000;
+    private static final int CAPACITY = 32000;
     private static final int OUTPUT_PER_TICK = ElectroMagicServerConfig.NODE_ENERGY_SIPHON_PRODUCTION.getAsInt();
     private static final int ENERGY_PER_VIS = ElectroMagicServerConfig.ENERGY_PER_VIS.getAsInt();
 

@@ -17,4 +17,16 @@ public final class EMDataComponents {
                     .persistent(Codec.intRange(0, Integer.MAX_VALUE))
                     .networkSynchronized(ByteBufCodecs.VAR_INT)
                     .build());
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CORE_CHARGE = DATA_COMPONENT_TYPES.register(
+            "core_charge", () -> DataComponentType.<Integer>builder()
+                    .persistent(Codec.intRange(0, Integer.MAX_VALUE))
+                    .networkSynchronized(ByteBufCodecs.VAR_INT)
+                    .build());
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CORE_FLUX = DATA_COMPONENT_TYPES.register(
+            "core_flux", () -> DataComponentType.<Integer>builder()
+                    .persistent(Codec.intRange(0, Integer.MAX_VALUE))
+                    .networkSynchronized(ByteBufCodecs.VAR_INT)
+                    .build());
 }

@@ -13,11 +13,11 @@ import net.neoforged.neoforge.transfer.energy.ItemAccessEnergyHandler;
 public class EMCapabilities {
     @SubscribeEvent
     public static void onRegisterCapabilities(RegisterCapabilitiesEvent event) {
-        registerEnergyStorageItem(event, 50000, EMItems.ELECTRIC_DRILL.get());
-        registerEnergyStorageItem(event, 50000, EMItems.ELECTRIC_SAW.get());
-
-        registerEnergyStorageItem(event, 100000, EMItems.ELEMENTAL_DRILL.get());
-        registerEnergyStorageItem(event, 100000, EMItems.ELEMENTAL_SAW.get());
+//        registerEnergyStorageItem(event, 50000, EMItems.ELECTRIC_DRILL.get());
+//        registerEnergyStorageItem(event, 50000, EMItems.ELECTRIC_SAW.get());
+//
+//        registerEnergyStorageItem(event, 100000, EMItems.ELEMENTAL_DRILL.get());
+//        registerEnergyStorageItem(event, 100000, EMItems.ELEMENTAL_SAW.get());
 
         registerEnergyStorageItem(event, 25000, EMItems.ELECTRIC_SCRIBING_TOOLS.get());
 
